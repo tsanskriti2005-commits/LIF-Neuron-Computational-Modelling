@@ -10,15 +10,46 @@ The analysis covers passive membrane responses, firing-rate characteristics, ref
 
 **Technologies:** Python, NumPy, Matplotlib, Jupyter Notebook
 
+## Biological Basis of the LIF Neuron Model
+
+Neurons communicate with one another through electrical and chemical signals. Changes in the electrical potential across the neuronal membrane, known as the membrane potential, play a central role in the generation and transmission of neural signals.
+
+The neuronal membrane consists of a lipid bilayer that separates the intracellular and extracellular environments. This bilayer acts as an electrical capacitor, while ion channels present in the membrane provide pathways through which charged ions can move, contributing to the membrane's electrical conductance.
+
+Under resting conditions, the membrane maintains a relatively stable potential difference across it, known as the resting membrane potential. When a neuron receives synaptic inputs or an externally applied current, the movement of ions across the membrane changes the membrane potential.
+
+The membrane behaves like an integrating system: incoming currents contribute to changes in membrane potential over time. However, due to the presence of leak conductances, some of the accumulated charge gradually dissipates. Consequently, the membrane potential does not increase indefinitely under a constant input but approaches a steady-state value.
+
+If the membrane potential reaches a critical threshold, the neuron generates an action potential. In biological neurons, this process involves the activation of voltage-gated ion channels, particularly sodium and potassium channels, resulting in a rapid and transient change in membrane voltage.
+
+Following an action potential, the neuron undergoes a refractory period during which its ability to generate another action potential is temporarily reduced or prevented. The membrane potential subsequently returns towards its resting state.
+
+The Leaky Integrate-and-Fire (LIF) model captures these fundamental principles through a simplified computational representation:
+
+- **Membrane capacitance:** Represents the ability of the neuronal membrane to store electrical charge.
+- **Leak resistance:** Represents the dissipation of charge through passive membrane conductances.
+- **Integration:** Represents the accumulation of incoming electrical currents and their influence on membrane potential.
+- **Threshold:** Represents the critical membrane potential at which a spike is registered.
+- **Reset mechanism:** Represents the simplified return of membrane potential following spike generation.
+- **Refractory period:** Represents the temporary limitation on subsequent spike generation.
+
+Although the LIF model does not explicitly simulate ion-channel dynamics or reproduce the complete action potential waveform, it provides a computationally efficient framework for studying neuronal membrane dynamics, firing behaviour, and responses to different input currents.
+
 ## Mathematical Formulation
 
-The Leaky Integrate-and-Fire (LIF) neuron is represented as a passive RC circuit, in which the membrane behaves as a capacitor connected in parallel with a leak resistance. The membrane potential \(V_m\) evolves according to:
+The Leaky Integrate-and-Fire (LIF) neuron is represented as a passive RC circuit, in which the neuronal membrane behaves as a capacitor connected in parallel with a leak resistance. The membrane potential, $V_m$, evolves according to:
 
 $$
-C_m\frac{dV_m}{dt}=-\frac{V_m-E_L}{R_m}+I(t)
+C_m \frac{dV_m}{dt} = -\frac{V_m-E_L}{R_m}+I(t)
 $$
 
-Using the membrane time constant, \(\tau_m=R_mC_m\), the equation can be expressed equivalently as:
+Using the membrane time constant,
+
+$$
+\tau_m=R_mC_m
+$$
+
+the differential equation can equivalently be expressed as:
 
 $$
 \tau_m\frac{dV_m}{dt}=-(V_m-E_L)+R_mI(t)
@@ -26,16 +57,16 @@ $$
 
 where:
 
-- \(V_m\) represents the membrane potential.
-- \(E_L\) denotes the resting (leak) potential.
-- \(R_m\) is the membrane resistance.
-- \(C_m\) is the membrane capacitance.
-- \(I(t)\) represents the externally applied input current.
-- \(\tau_m\) is the membrane time constant, defined as \(R_mC_m\).
+- $V_m$ represents the membrane potential.
+- $E_L$ denotes the resting (leak) potential.
+- $R_m$ is the membrane resistance.
+- $C_m$ is the membrane capacitance.
+- $I(t)$ represents the externally applied input current.
+- $\tau_m$ is the membrane time constant, defined as $R_mC_m$.
 
 ### Numerical Solution: Forward Euler Method
 
-To simulate the membrane dynamics computationally, the differential equation is approximated using the forward Euler method. This numerical integration technique estimates the membrane potential at the next time step using its rate of change at the current time step.
+To simulate membrane dynamics computationally, the differential equation is approximated using the forward Euler method. This numerical integration technique estimates the membrane potential at the next time step using its rate of change at the current time step.
 
 The discretised equation is:
 
@@ -44,15 +75,15 @@ V_{n+1}=V_n+\frac{\Delta t}{\tau_m}
 \left[-(V_n-E_L)+R_mI_n\right]
 $$
 
-Here, \(V_n\) and \(V_{n+1}\) denote the membrane potentials at consecutive time steps, \(I_n\) is the input current at the current time step, and \(\Delta t\) is the simulation time interval.
+Here, $V_n$ and $V_{n+1}$ denote the membrane potentials at consecutive time steps, $I_n$ represents the input current at the current time step, and $\Delta t$ is the simulation time interval.
 
-Since the forward Euler method approximates continuous membrane dynamics using discrete updates, the numerical solution introduces a degree of approximation. Its accuracy therefore depends on the chosen time step, with smaller time steps generally providing a more accurate representation of the continuous dynamics.
+Since the forward Euler method approximates continuous membrane dynamics through discrete updates, the numerical solution introduces a degree of approximation. Its accuracy depends on the selected time step, with smaller time steps generally providing a more accurate approximation of the continuous solution.
 
 ### Spike Generation and Reset Mechanism
 
-The LIF model incorporates a threshold-based mechanism to represent neuronal action potential generation. When the membrane potential reaches or exceeds the firing threshold \(V_{\mathrm{th}}\), a spike is registered. The membrane potential is subsequently reset to \(V_{\mathrm{reset}}\), and a refractory period is imposed during which further spike generation is temporarily prevented.
+The LIF model incorporates a threshold-based mechanism to represent neuronal action potential generation. When the membrane potential reaches or exceeds the firing threshold, $V_{\mathrm{th}}$, a spike is registered. The membrane potential is then reset to $V_{\mathrm{reset}}$, and a refractory period is imposed, during which further spike generation is temporarily prevented.
 
-This cycle of integration, threshold crossing, spike generation, voltage reset, and refractoriness enables the model to reproduce essential features of neuronal firing while maintaining a computationally simplified representation of membrane dynamics.
+This cycle of membrane integration, threshold crossing, spike generation, voltage reset, and refractoriness enables the LIF model to reproduce essential characteristics of neuronal firing while maintaining a computationally simplified representation of membrane dynamics.
 
 ## Simulation Methodology
 
