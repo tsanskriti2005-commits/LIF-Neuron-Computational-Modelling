@@ -1,4 +1,4 @@
-# Computational Modelling of a Leaky Integrate-and-Fire Neuron
+﻿# Computational Modelling of a Leaky Integrate-and-Fire Neuron
 
 ## Overview
 
@@ -163,7 +163,7 @@ The project was developed and tested using the following environment:
 Clone the repository and navigate to the project directory:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/tsanskriti2005-commits/LIF-Neuron-Computational-Modelling.git
 cd LIF-Neuron-Computational-Modelling
 ```
 
