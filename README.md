@@ -128,3 +128,19 @@ The corresponding ISI coefficients of variation were 0, 0.0028 and 0.1603 for co
 ![Spike-train comparison](results/figures/spike_train_comparison.png)
 
 ![Inter-spike interval comparison](results/figures/isi_comparison.png)
+
+## Model Limitations
+
+The LIF model provides a simplified representation of neuronal electrical activity. The following limitations should be considered when interpreting the simulation results:
+
+1. **Simplified action potential dynamics:** Spike generation is represented using a threshold-and-reset mechanism rather than explicit voltage-gated sodium and potassium channel dynamics.
+
+2. **Fixed refractory period:** The refractory period is implemented as a fixed interval and does not distinguish between absolute and relative refractory mechanisms.
+
+3. **Single-neuron representation:** The model does not incorporate synaptic transmission, neuronal connectivity, or network-level interactions.
+
+4. **Simplified input currents:** External stimulation is prescribed mathematically rather than generated through biologically detailed synaptic mechanisms.
+
+5. **Limited stochastic analysis:** Noise responses were examined over selected amplitudes. Multiple independent simulations would be required for a more comprehensive statistical characterisation.
+
+6. **Numerical approximation:** Forward Euler integration introduces discretisation error, and the accuracy of the simulated membrane dynamics depends on the selected time step.
