@@ -60,7 +60,7 @@ The passive membrane model was extended to incorporate spike generation. A volta
 
 ### 3. Firing Behaviour and Parameter Sensitivity
 
-The model response was investigated under different input-current amplitudes and neuronal parameter settings. Firing-rate characteristics were examined through an F–I curve, along with the effects of membrane time constant, firing threshold, and refractory period on spike generation.
+The model response was investigated under different input-current amplitudes and neuronal parameter settings. Firing-rate characteristics were examined through an F-I curve, along with the effects of membrane time constant, firing threshold, and refractory period on spike generation.
 
 ### 4. Response to Variable Input Currents
 
@@ -69,3 +69,62 @@ Neuronal responses were evaluated using constant, short-pulse, repeated-pulse, r
 ### 5. Spike-Train Analysis
 
 Spike times and inter-spike intervals (ISIs) were extracted from the simulated responses. ISI distributions, mean intervals, standard deviations, and coefficients of variation were used to assess temporal regularity and variability in neuronal firing.
+
+## Results and Analysis
+
+### 1. Passive Membrane Dynamics
+
+The passive membrane simulations demonstrated the characteristic exponential approach of membrane potential towards its steady-state value under constant input current. Comparison between analytical and numerical solutions showed that the approximation improved with smaller integration time steps.
+![Passive membrane response](results/figures/passive_membrane_response.png)
+
+![Analytical and numerical model validation](results/figures/passive_model_validation.png)
+
+![Effect of input current](results/figures/input_current_effect.png)
+
+### 2. Firing-Rate Characteristics
+
+The firing-rate response increased with input current amplitude. The simulated firing rates were:
+
+| Input current (nA) | Firing rate (Hz) |
+|---:|---:|
+| 0.10 | 0.00 |
+| 0.15 | 0.00 |
+| 0.20 | 0.00 |
+| 0.25 | 55.56 |
+| 0.30 | 77.78 |
+| 0.35 | 95.56 |
+| 0.40 | 112.22 |
+
+The approximate rheobase was 0.20 nA, although no spike was generated at this current within the finite simulation duration.
+![Frequency-current relationship](results/figures/FI_curve.png)
+
+### 3. Effects of Membrane Parameters
+
+Increasing the refractory period reduced the firing rate. Similarly, increasing membrane capacitance increased the membrane time constant and reduced the firing rate.
+
+- Refractory period: 0, 2, 5 and 10 ms produced firing rates of 90, 77.78, 62.22 and 47.78 Hz, respectively.
+- Membrane capacitance: 0.05, 0.10 and 0.20 nF produced firing rates of 133.33, 77.78 and 41.11 Hz, respectively.
+- Increasing the firing threshold from -55 mV to -40 mV reduced the firing rate from 112.22 Hz to 0 Hz.
+![Effect of refractory period](results/figures/refractory_period.png)
+
+### 4. Effects of Input Variability
+
+Constant, pulsed, ramp and noisy currents produced distinct firing patterns. Increasing noise amplitude increased the variability of inter-spike intervals, as reflected by the coefficient of variation (CV).
+
+For noise standard deviations of 0.01, 0.05 and 0.10 nA, the corresponding ISI CV values were 0.006, 0.035 and 0.069.
+![Constant and noisy input comparison](results/figures/constant_vs_noisy_input.png)
+
+![LIF responses to different noise amplitudes](results/figures/LIF_response_noise_amplitudes.png)
+
+![Noise effect on inter-spike intervals](results/figures/noise_effect_on_isi.png)
+
+![Noise-related ISI variability](results/figures/noise_isi_variability.png)
+
+### 5. Spike-Train Analysis
+
+Constant input produced regularly spaced spikes with an inter-spike interval of approximately 13 ms. Repeated-pulse stimulation produced longer intervals of approximately 49.9 ms, while ramp input generated progressively shorter intervals (20.7, 16.4 and 14.1 ms).
+
+The corresponding ISI coefficients of variation were 0, 0.0028 and 0.1603 for constant, repeated-pulse and ramp inputs, respectively.
+![Spike-train comparison](results/figures/spike_train_comparison.png)
+
+![Inter-spike interval comparison](results/figures/isi_comparison.png)
