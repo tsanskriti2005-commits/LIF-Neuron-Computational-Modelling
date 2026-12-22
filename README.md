@@ -144,3 +144,57 @@ The LIF model provides a simplified representation of neuronal electrical activi
 5. **Limited stochastic analysis:** Noise responses were examined over selected amplitudes. Multiple independent simulations would be required for a more comprehensive statistical characterisation.
 
 6. **Numerical approximation:** Forward Euler integration introduces discretisation error, and the accuracy of the simulated membrane dynamics depends on the selected time step.
+
+## Reproducibility and Execution
+
+### Requirements
+
+The project was developed and tested using the following environment:
+
+- **Operating System:** Windows 11
+- **Python:** 3.14.5
+- **NumPy:** 2.5.5
+- **Matplotlib:** 3.11.2
+- **IPython Kernel:** 7.4.0
+- **Development Environment:** Visual Studio Code with Python and Jupyter extensions
+
+### Environment Setup
+
+Clone the repository and navigate to the project directory:
+
+```bash
+git clone <repository-url>
+cd LIF-Neuron-Computational-Modelling
+```
+
+Create a virtual environment:
+
+```powershell
+python -m venv .venv
+```
+
+Activate the virtual environment in Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Upgrade pip and install the project dependencies:
+
+```powershell
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### Running the Simulations
+
+1. Open the project directory in Visual Studio Code.
+2. Open `notebooks/LIF_Neuron_Computational_Modelling.ipynb`.
+3. Select the project's `.venv` Python environment as the notebook kernel.
+4. Execute the notebook cells sequentially to reproduce the simulations, numerical analysis, and visualisations.
+
+### Output
+
+The notebook generates numerical results and visualisations of neuronal membrane dynamics, firing-rate characteristics, parameter sensitivity, responses to variable input currents, and spike-train behaviour.
+
+The exported figures are stored in the `results/figures/` directory.
