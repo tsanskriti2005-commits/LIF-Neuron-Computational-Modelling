@@ -12,39 +12,47 @@ The analysis covers passive membrane responses, firing-rate characteristics, ref
 
 ## Mathematical Formulation
 
-The LIF neuron is modelled as a passive RC circuit. Its membrane potential is governed by:
+The Leaky Integrate-and-Fire (LIF) neuron is represented as a passive RC circuit, in which the membrane behaves as a capacitor connected in parallel with a leak resistance. The membrane potential \(V_m\) evolves according to:
 
-\[
-C_m\frac{dV_m}{dt} =
--\frac{V_m-E_L}{R_m}+I(t)
-\]
+$$
+C_m\frac{dV_m}{dt}=-\frac{V_m-E_L}{R_m}+I(t)
+$$
 
-Equivalently,
+Using the membrane time constant, \(\tau_m=R_mC_m\), the equation can be expressed equivalently as:
 
-\[
-\tau_m\frac{dV_m}{dt}
-=-(V_m-E_L)+R_m I(t)
-\]
+$$
+\tau_m\frac{dV_m}{dt}=-(V_m-E_L)+R_mI(t)
+$$
 
 where:
 
-- \(V_m\): membrane potential
-- \(E_L\): resting (leak) potential
-- \(R_m\): membrane resistance
-- \(C_m\): membrane capacitance
-- \(I(t)\): externally applied input current
-- \(\tau_m=R_mC_m\): membrane time constant
+- \(V_m\) represents the membrane potential.
+- \(E_L\) denotes the resting (leak) potential.
+- \(R_m\) is the membrane resistance.
+- \(C_m\) is the membrane capacitance.
+- \(I(t)\) represents the externally applied input current.
+- \(\tau_m\) is the membrane time constant, defined as \(R_mC_m\).
 
-The differential equation is solved numerically using the forward Euler method. This method approximates the continuous change in membrane potential over discrete time steps:
+### Numerical Solution: Forward Euler Method
 
-\[
+To simulate the membrane dynamics computationally, the differential equation is approximated using the forward Euler method. This numerical integration technique estimates the membrane potential at the next time step using its rate of change at the current time step.
+
+The discretised equation is:
+
+$$
 V_{n+1}=V_n+\frac{\Delta t}{\tau_m}
 \left[-(V_n-E_L)+R_mI_n\right]
-\]
+$$
 
-Here, \(\Delta t\) is the simulation time step. The next membrane potential is estimated using the rate of change at the current time point. Therefore, the numerical solution is an approximation, and its accuracy depends on the selected time step.
+Here, \(V_n\) and \(V_{n+1}\) denote the membrane potentials at consecutive time steps, \(I_n\) is the input current at the current time step, and \(\Delta t\) is the simulation time interval.
 
-When the membrane potential reaches the firing threshold \(V_{\mathrm{th}}\), a spike is registered and the membrane potential is reset to \(V_{\mathrm{reset}}\). A refractory period is then applied before voltage integration resumes.
+Since the forward Euler method approximates continuous membrane dynamics using discrete updates, the numerical solution introduces a degree of approximation. Its accuracy therefore depends on the chosen time step, with smaller time steps generally providing a more accurate representation of the continuous dynamics.
+
+### Spike Generation and Reset Mechanism
+
+The LIF model incorporates a threshold-based mechanism to represent neuronal action potential generation. When the membrane potential reaches or exceeds the firing threshold \(V_{\mathrm{th}}\), a spike is registered. The membrane potential is subsequently reset to \(V_{\mathrm{reset}}\), and a refractory period is imposed during which further spike generation is temporarily prevented.
+
+This cycle of integration, threshold crossing, spike generation, voltage reset, and refractoriness enables the model to reproduce essential features of neuronal firing while maintaining a computationally simplified representation of membrane dynamics.
 
 ## Simulation Methodology
 
@@ -129,6 +137,9 @@ The corresponding ISI coefficients of variation were 0, 0.0028 and 0.1603 for co
 
 ![Inter-spike interval comparison](results/figures/isi_comparison.png)
 
+The voltage-response profiles under constant, short-pulse, repeated-pulse and ramp inputs were also compared. These simulations demonstrate how different temporal input patterns influence neuronal membrane dynamics.
+
+![Voltage responses to different input patterns](results/figures/input_pattern_voltage_comparison.png)
 ## Model Limitations
 
 The LIF model provides a simplified representation of neuronal electrical activity. The following limitations should be considered when interpreting the simulation results:
