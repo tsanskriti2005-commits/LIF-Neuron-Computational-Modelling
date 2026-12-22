@@ -170,7 +170,7 @@ The corresponding ISI coefficients of variation were 0, 0.0028 and 0.1603 for co
 
 The voltage-response profiles under constant, short-pulse, repeated-pulse and ramp inputs were also compared. These simulations demonstrate how different temporal input patterns influence neuronal membrane dynamics.
 
-![Voltage responses to different input patterns](results/figures/input_pattern_voltage_comparison.png)
+![Input Pattern Voltage Comparison](results/figures/input_pattern_voltage_comparison.png)
 ## Model Limitations
 
 The LIF model provides a simplified representation of neuronal electrical activity. The following limitations should be considered when interpreting the simulation results:
