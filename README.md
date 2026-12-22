@@ -45,3 +45,27 @@ V_{n+1}=V_n+\frac{\Delta t}{\tau_m}
 Here, \(\Delta t\) is the simulation time step. The next membrane potential is estimated using the rate of change at the current time point. Therefore, the numerical solution is an approximation, and its accuracy depends on the selected time step.
 
 When the membrane potential reaches the firing threshold \(V_{\mathrm{th}}\), a spike is registered and the membrane potential is reset to \(V_{\mathrm{reset}}\). A refractory period is then applied before voltage integration resumes.
+
+## Simulation Methodology
+
+The computational implementation was carried out in successive stages, progressing from passive membrane dynamics to spike-train analysis.
+
+### 1. Passive Membrane Dynamics
+
+The neuronal membrane was initially represented as an RC circuit. Membrane potential responses to applied currents were simulated using the passive membrane equation. The numerical solution obtained through forward Euler integration was compared with the analytical solution, and the effect of time-step selection on numerical accuracy was examined.
+
+### 2. LIF Neuron Implementation
+
+The passive membrane model was extended to incorporate spike generation. A voltage threshold, reset potential, and refractory period were introduced to reproduce the characteristic firing behaviour of the LIF neuron.
+
+### 3. Firing Behaviour and Parameter Sensitivity
+
+The model response was investigated under different input-current amplitudes and neuronal parameter settings. Firing-rate characteristics were examined through an F–I curve, along with the effects of membrane time constant, firing threshold, and refractory period on spike generation.
+
+### 4. Response to Variable Input Currents
+
+Neuronal responses were evaluated using constant, short-pulse, repeated-pulse, ramp, and noisy input currents. The resulting membrane potential trajectories and spike patterns were compared to examine how input characteristics influence firing behaviour.
+
+### 5. Spike-Train Analysis
+
+Spike times and inter-spike intervals (ISIs) were extracted from the simulated responses. ISI distributions, mean intervals, standard deviations, and coefficients of variation were used to assess temporal regularity and variability in neuronal firing.
